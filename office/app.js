@@ -124,6 +124,8 @@
     block(44, 236, 28, 34);         // 정수기
     block(44, 396, 30, 30);         // 화분
     block(920, 392, 30, 30);        // 화분
+    block(292, 238, 26, 26);        // 회의실 옆 화분
+    block(456, 566, 88, 26);        // 러그 위 탁자
   }
 
   var blockedGrid = null;
@@ -411,6 +413,16 @@
     g.fillText('·  놀이 · 회의 · 커피 · 검수  ·', 500, 550);
     g.restore();
 
+    /* 러그 위 낮은 탁자 */
+    g.fillStyle = 'rgba(94,74,44,.10)';
+    g.beginPath(); g.ellipse(500, 585, 46, 16, 0, 0, TAU); g.fill();
+    fillRR(g, 456, 566, 88, 26, 10, '#dcc3a0');
+    fillRR(g, 460, 569, 80, 20, 8, '#efdfc4');
+    mug(g, 476, 574, .9, '#fffdf7');
+    mug(g, 508, 578, .9, '#fffdf7');
+    fillRR(g, 494, 572, 18, 12, 2, '#c9d9b8');
+    plant(g, 300, 250, .8);
+
     /* ── 총괄실 ── */
     (function () {
       var r = ROOMS.office;
@@ -439,16 +451,21 @@
     (function () {
       var r = ROOMS.meeting;
       /* 화이트보드 */
-      fillRR(g, 358, 30, 200, 26, 4, '#ffffff');
-      strokeRR(g, 358, 30, 200, 26, 4, '#d9d2c3', 1.5);
-      g.strokeStyle = '#7f96b8'; g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(366, 47); g.lineTo(388, 40); g.lineTo(410, 45); g.stroke();
+      fillRR(g, 342, 30, 118, 26, 4, '#ffffff');
+      strokeRR(g, 342, 30, 118, 26, 4, '#d9d2c3', 1.5);
+      g.strokeStyle = '#7f96b8'; g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(348, 47); g.lineTo(366, 39); g.lineTo(384, 45); g.stroke();
       g.strokeStyle = '#c58b6c';
-      g.beginPath(); g.moveTo(420, 41); g.lineTo(444, 49); g.moveTo(430, 38); g.lineTo(436, 49); g.stroke();
+      g.beginPath(); g.moveTo(392, 40); g.lineTo(412, 48); g.moveTo(400, 37); g.lineTo(405, 48); g.stroke();
       g.fillStyle = '#9fb2c9';
-      for (var i = 0; i < 4; i++) g.fillRect(456 + i * 9, 40, 6, 6);
+      for (var i = 0; i < 3; i++) g.fillRect(420 + i * 9, 40, 6, 6);
       g.strokeStyle = '#c8bda8'; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(362, 56); g.lineTo(554, 56); g.stroke();
+      g.beginPath(); g.moveTo(346, 56); g.lineTo(456, 56); g.stroke();
+      /* 우측 벽면 안건 프레임 */
+      fillRR(g, 596, 30, 52, 26, 4, '#f4f2ec');
+      strokeRR(g, 596, 30, 52, 26, 4, '#dfd8c8', 1.4);
+      g.fillStyle = '#a9a08d'; g.font = '700 7.5px "Noto Sans KR", sans-serif';
+      g.textBaseline = 'middle'; g.fillText('AGENDA', 604, 43);
 
       /* 테이블 */
       g.fillStyle = 'rgba(94,74,44,.12)';
@@ -731,7 +748,7 @@
     g.beginPath(); g.arc(9.5 + ex * .6, -44.6, 2.4, 0, TAU); g.fill();
     g.strokeStyle = '#42332a'; g.lineWidth = 1.3; g.lineCap = 'round';
     g.beginPath();
-    if (c.state === 'meeting' || (c.bubble && performance.now() < c.bubble.until)) { g.arc(0 + ex * .5, -45.4, 2.6, 0.15 * Math.PI, 0.85 * Math.PI); }
+    if (c.state === 'meeting' || (c.m.bubble && performance.now() < c.m.bubble.until)) { g.arc(0 + ex * .5, -45.4, 2.6, 0.15 * Math.PI, 0.85 * Math.PI); }
     else { g.moveTo(-2 + ex * .5, -45); g.lineTo(2 + ex * .5, -45); }
     g.stroke();
 
@@ -845,7 +862,7 @@
     MEMBERS.forEach(function (o) {
       if (o !== c.m && o.zone === c.zone) o.bubble = null;
     });
-    c.bubble = { text: text, until: performance.now() + (ms || 3800) };
+    c.m.bubble = { text: text, until: performance.now() + (ms || 3800) };
   }
 
   function setStatus(c, key, stateName) {
@@ -861,6 +878,7 @@
     var spot = (SPOTS[modeKey] || SPOTS.work)[c.m.id];
     c.target = modeKey;
     c.zone = spot.zone;
+    c.m.zone = spot.zone;
     c.path = findPath(c.pos.x, c.pos.y, spot.x, spot.y);
     c.arrived = false;
     c.pendingSpeak = !!opts.speak;
