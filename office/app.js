@@ -51,9 +51,9 @@
   var SPOTS = {
     work: {
       pickle: { x: 120, y: 116, zone: 'office' },
-      atlas:  { x: 250, y: 316, zone: 'desk' },
-      quill:  { x: 500, y: 316, zone: 'desk' },
-      score:  { x: 750, y: 316, zone: 'desk' }
+      atlas:  { x: 250, y: 326, zone: 'desk' },
+      quill:  { x: 500, y: 326, zone: 'desk' },
+      score:  { x: 750, y: 326, zone: 'desk' }
     },
     meeting: {
       pickle: { x: 412, y: 86,  zone: 'meeting' },
@@ -68,8 +68,8 @@
       score:  { x: 230, y: 530, zone: 'cafe' }
     },
     studio: {
-      pickle: { x: 776, y: 100, zone: 'studio' },
-      atlas:  { x: 884, y: 100, zone: 'studio' },
+      pickle: { x: 776, y: 110, zone: 'studio' },
+      atlas:  { x: 884, y: 110, zone: 'studio' },
       quill:  { x: 940, y: 172, zone: 'studio' },
       score:  { x: 742, y: 186, zone: 'studio' }
     },
