@@ -11,6 +11,7 @@
 
   /* ── 오류 표시(문제가 생기면 화면에 그대로 남긴다) ── */
   window.addEventListener('error', function (e) {
+    if (e && /ResizeObserver/.test(e.message || '')) { e.preventDefault && e.preventDefault(); return; }
     var d = document.createElement('div');
     d.className = 'boot-err';
     d.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;background:#fff3d6;border:1px solid #e0c27a;' +
@@ -55,10 +56,10 @@
       score:  { x: 750, y: 316, zone: 'desk' }
     },
     meeting: {
-      pickle: { x: 496, y: 84,  zone: 'meeting' },
-      atlas:  { x: 606, y: 140, zone: 'meeting' },
-      quill:  { x: 496, y: 196, zone: 'meeting' },
-      score:  { x: 386, y: 140, zone: 'meeting' }
+      pickle: { x: 412, y: 86,  zone: 'meeting' },
+      atlas:  { x: 580, y: 86,  zone: 'meeting' },
+      quill:  { x: 580, y: 190, zone: 'meeting' },
+      score:  { x: 412, y: 190, zone: 'meeting' }
     },
     cafe: {
       pickle: { x: 62,  y: 530, zone: 'cafe' },
@@ -484,7 +485,7 @@
       mug(g, 440, 112, .9, '#efe0c8');
       plant(g, 496, 122, .55);
 
-      chair(g, 496, 84); chair(g, 606, 140); chair(g, 496, 196); chair(g, 386, 140);
+      chair(g, 412, 86); chair(g, 580, 86); chair(g, 580, 190); chair(g, 412, 190);
       label(g, r.x + 12, r.y + 64, '오케스트라 회의실');
     })();
 
@@ -1282,8 +1283,11 @@
     }, 26000);
 
     if (window.ResizeObserver) {
+      var pending = false;
       new ResizeObserver(function () {
-        resize();
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(function () { pending = false; resize(); });
       }).observe(canvas);
     } else {
       window.addEventListener('resize', resize);
