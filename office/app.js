@@ -941,7 +941,7 @@
     var chipText = document.getElementById('sceneChipText');
     var chipPos = {
       meeting: { x: 496, y: 226, t: '회의 중 · 안건: 이번 주 브리핑 편성' },
-      cafe: { x: 137, y: 442, t: '커피 타임 · 20초 뒤 자동 복귀' },
+      cafe: { x: 330, y: 556, t: '커피 타임 · 20초 뒤 자동 복귀' },
       studio: { x: 838, y: 210, t: '발행 점검 중 · 네 항목 확인' }
     };
     if (chipPos[next]) {
