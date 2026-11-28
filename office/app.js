@@ -310,12 +310,13 @@
   function softBox(g, x, y, w, h, r) { g.fillStyle = 'rgba(94,74,44,.10)'; fillRR(g, x + 1, y + 5, w, h, r); }
 
   function label(g, x, y, text, bg, fg) {
-    g.font = '700 10.5px "Noto Sans KR", system-ui, sans-serif';
-    var w = g.measureText(text).width + 15;
-    fillRR(g, x, y, w, 17, 8.5, bg || 'rgba(255,255,255,.94)');
-    g.fillStyle = fg || '#6d6453';
+    g.font = '800 11.5px "Noto Sans KR", system-ui, sans-serif';
+    var w = g.measureText(text).width + 18;
+    fillRR(g, x, y, w, 19, 9.5, bg || 'rgba(255,255,255,.97)');
+    strokeRR(g, x + .5, y + .5, w - 1, 18, 9.5, 'rgba(138,118,88,.30)', 1);
+    g.fillStyle = fg || '#4a4437';
     g.textBaseline = 'middle';
-    g.fillText(text, x + 7.5, y + 9);
+    g.fillText(text, x + 9, y + 10);
   }
 
   function desk(g, x, y, w, h) {
@@ -804,10 +805,10 @@
 
   var LINES = {
     work: {
-      pickle: ['오늘 루틴부터 확인하자', '발행 순서는 내가 볼게', '다들 상태 한 번 보고해 줘'],
-      atlas: ['이번 주 지표 정리 중이야', '도표는 두 장이면 충분해', '검색량부터 다시 볼까'],
-      quill: ['도입부 문장 다듬는 중', '제목 후보 다섯 개 뽑았어', '말투는 쉽게, 짧게'],
-      score: ['계산식 다시 검산했어', 'HTML 검증 돌리는 중', '숫자 근거 확인 완료']
+      pickle: ['이번 주 브리핑, 이대로 가자', '제목 한 번만 더 꺾자', '다들 상태 보고해 줘'],
+      atlas: ['원문 링크 확보했어', '도표는 두 장이면 충분해', '숫자 근거부터 보자'],
+      quill: ['첫 문장이 좀 밋밋한데?', '제목 후보 다섯 개 뽑았어', '비유 하나만 더 얹을게'],
+      score: ['공식 날짜 다시 확인했어', '오탈자 없음, 통과', '계산식 두 번 검산했어']
     },
     meeting: {
       pickle: ['회의 시작. 안건은 이번 주 브리핑 편성.', '좋아, 그럼 순서대로 가자.'],
@@ -958,6 +959,7 @@
       if (m.char) goTo(m.char, next, { speak: false });
     });
     addLog(null, MODE_LOG[next] || next);
+    announce((MODE_LABEL[next] || next) + ' — 네 명이 이동합니다');
 
     /* 대화는 모두 도착한 뒤부터 순서대로 */
     var lines = LINES[next] || LINES.work;
@@ -987,6 +989,7 @@
     } else {
       goTo(c, 'cafe', { speak: true });
       addLog(m.id, '개별 지시 — 커피 타임');
+      announce(m.name + ' — 커피 타임 지시');
       var token = modeToken;
       later(function () {
         if (token !== modeToken) return;
@@ -998,6 +1001,13 @@
   /* ═══════════════════════ 활동 피드 ═══════════════════════ */
   var feedEl = document.getElementById('feed');
   var feedCount = 0;
+
+  function announce(text) {
+    var el = document.getElementById('announcer');
+    if (!el) return;
+    el.textContent = '';
+    window.setTimeout(function () { el.textContent = text; }, 80);
+  }
 
   function nowText() {
     return new Date().toLocaleTimeString('ko-KR', {
@@ -1070,12 +1080,12 @@
 
   /* 책꽂이 */
   var BOOKS = [
-    { tag: '실속 노트 1호', n: '01', title: '2027 건보료와 실수령액', desc: '건강보험료가 오르면 통장에 남는 돈은 얼마일까', url: 'https://dio-insight.tistory.com/4', color: '#3f7f5f' },
-    { tag: '실속 노트 2호', n: '02', title: '민간 도심복합개발 vs 모아통합기획', desc: '재개발 두 방식, 어디가 어떻게 다른가', url: 'https://dio-insight.tistory.com/5', color: '#41648f' },
-    { tag: '실속 노트 3호', n: '03', title: '5G 단독모드(SA)', desc: 'SA가 뭐고 내 요금에는 무슨 일이 생길까', url: 'https://dio-insight.tistory.com/6', color: '#8a5a2b' },
-    { tag: '실속 노트 4호', n: '04', title: 'AI에게 일 맡기는 법', desc: '지시문 쓰는 순서와 좋은 예시', url: 'https://dio-insight.tistory.com/7', color: '#6b4c9c' },
-    { tag: '뉴스', n: 'N', title: '오늘의 뉴스', desc: '매일 아침 헤드라인을 한 장으로', url: 'https://todaynews1.tistory.com/', color: '#a5463c' },
-    { tag: '아카이브', n: 'G', title: '데일리 브리핑', desc: 'GitHub에 쌓이는 브리핑 기록', url: 'https://github.com/endnand81/news', color: '#333b45' }
+    { tag: '데일리 브리핑', n: 'D', title: '오늘의 브리핑 아카이브', desc: '매일 갱신되는 뉴스 브리핑 기록', note: 'GitHub · 매일 갱신', url: 'https://github.com/endnand81/news', color: '#333b45' },
+    { tag: '오늘의 뉴스', n: 'N', title: '아침 헤드라인 요약', desc: '그날 꼭 알아야 할 뉴스만 한 장으로', note: '뉴스 · 매일', url: 'https://todaynews1.tistory.com/', color: '#a5463c' },
+    { tag: '실속 노트 4호', n: '04', title: 'AI에게 일 맡기는 법', desc: '지시문 쓰는 순서와 좋은 예시', note: '최신호 · 실속 노트', url: 'https://dio-insight.tistory.com/7', color: '#6b4c9c' },
+    { tag: '실속 노트 3호', n: '03', title: '5G 단독모드(SA)', desc: 'SA가 뭐고 내 요금에는 무슨 일이 생길까', note: '통신 · 실속 노트', url: 'https://dio-insight.tistory.com/6', color: '#8a5a2b' },
+    { tag: '실속 노트 2호', n: '02', title: '민간 도심복합개발 vs 모아통합기획', desc: '재개발 두 방식, 어디가 어떻게 다른가', note: '부동산 · 실속 노트', url: 'https://dio-insight.tistory.com/5', color: '#41648f' },
+    { tag: '실속 노트 1호', n: '01', title: '2027 건보료와 실수령액', desc: '건강보험료가 오르면 통장에 남는 돈은', note: '생활경제 · 실속 노트', url: 'https://dio-insight.tistory.com/4', color: '#3f7f5f' }
   ];
 
   var shelfEl = document.getElementById('shelf');
@@ -1090,7 +1100,7 @@
       '<span>' + b.tag + '</span><span class="n">' + b.n + '</span></span>' +
       '<b>' + b.title + '</b>' +
       '<small>' + b.desc + '</small>' +
-      '<span class="tagline">새 탭에서 열기 ↗</span>';
+      '<span class="tagline">' + b.note + ' · 새 탭 ↗</span>';
     shelfEl.appendChild(a);
   });
 
@@ -1176,7 +1186,7 @@
   });
 
   /* ═══════════════════════ 렌더 ═══════════════════════ */
-  var lastT = 0;
+  var lastT = 0, animT = 0, rafId = null, paused = false;
 
   function updateBubbles() {
     var now = performance.now();
@@ -1215,24 +1225,60 @@
     var t = nowMs / 1000;
     var dt = Math.min(0.05, Math.max(0, t - lastT));
     lastT = t;
-    chars.forEach(function (c) { stepChar(c, dt); });
-    render(t);
-    window.requestAnimationFrame(frame);
+    if (!paused) {
+      animT += dt;
+      chars.forEach(function (c) { stepChar(c, dt); });
+    }
+    render(animT);
+    rafId = window.requestAnimationFrame(frame);
   }
+
+  function setPaused(v) {
+    paused = !!v;
+    var b = document.getElementById('motionBtn');
+    if (b) {
+      b.setAttribute('aria-pressed', String(paused));
+      b.textContent = paused ? '움직임 재생' : '움직임 멈춤';
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
+    } else if (!rafId) {
+      lastT = performance.now() / 1000;
+      rafId = window.requestAnimationFrame(frame);
+    }
+  });
 
   /* ═══════════════════════ 초기화 ═══════════════════════ */
   function resize() {
     var cssW = canvas.clientWidth || stage.clientWidth;
     if (!cssW) return;
     scale = cssW / W;
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssW * (H / W) * dpr);
     stage.style.setProperty('--u', scale.toFixed(3));
     buildFloor();
   }
 
+  function showFallback(err) {
+    var shell = document.getElementById('stageShell');
+    var d = document.createElement('div');
+    d.className = 'boot-err';
+    d.style.cssText = 'margin:12px 0;padding:14px;background:#fff3d6;border:1px solid #e0c27a;border-radius:12px;font-size:13px;line-height:1.5';
+    d.textContent = '이 브라우저에서는 캔버스 오피스를 그리지 못했습니다. 팀 현황과 활동 피드는 그대로 표시됩니다.';
+    if (shell && shell.parentNode) shell.parentNode.insertBefore(d, shell);
+    if (shell) shell.style.display = 'none';
+    if (window.console && console.error) console.error(err);
+  }
+
   function init() {
+    try { initInner(); } catch (err) { showFallback(err); }
+  }
+
+  function initInner() {
     defineSolids();
     buildGrid();
     resize();
@@ -1262,7 +1308,13 @@
     window.setInterval(tickClock, 1000);
     window.setInterval(refreshRoutine, 30000);
 
-    window.requestAnimationFrame(frame);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPaused(true);
+    }
+    var mb = document.getElementById('motionBtn');
+    if (mb) mb.addEventListener('click', function () { setPaused(!paused); });
+
+    rafId = window.requestAnimationFrame(frame);
 
     /* 첫 인사 */
     later(function () { say(chars[0], '오늘도 잘 부탁해. 회의 소집 눌러 봐.', 5200); }, 1200);
