@@ -275,7 +275,11 @@ a{color:inherit}
 /* ── 좁은 화면 ── */
 @media (max-width:760px){
   .h1sub{font-size:10px}
-  .motion-btn{padding:6px 10px;font-size:11px;min-height:32px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+  .brand{grid-column:1;min-width:0}
+  .live{grid-column:2;margin:0}
+  .motion-btn{grid-column:3;padding:6px 9px;font-size:10.5px;min-height:32px}
+  .crew{grid-column:1 / -1;grid-row:2;width:100%}
   .top{padding:14px 14px 8px;gap:10px}
   .titles h1{font-size:19px}
   .live{padding:5px 10px;font-size:11px}
