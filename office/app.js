@@ -859,8 +859,6 @@
   }
 
   function say(c, text, ms) {
-    window.__sayCount = (window.__sayCount || 0) + 1;
-    window.__lastSay = text;
     MEMBERS.forEach(function (o) {
       if (o !== c.m && o.zone === c.zone) o.bubble = null;
     });
@@ -1285,8 +1283,6 @@
         if (c.target === 'cafe') goTo(c, 'work', { speak: false });
       }, 12000);
     }, 26000);
-
-    window.__dbg = { M: MEMBERS, C: chars, say: say, L: LINES };
 
     if (window.ResizeObserver) {
       new ResizeObserver(function () {
