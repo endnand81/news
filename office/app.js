@@ -67,10 +67,10 @@
       score:  { x: 230, y: 530, zone: 'cafe' }
     },
     studio: {
-      pickle: { x: 770, y: 104, zone: 'studio' },
-      atlas:  { x: 930, y: 120, zone: 'studio' },
-      quill:  { x: 930, y: 176, zone: 'studio' },
-      score:  { x: 730, y: 182, zone: 'studio' }
+      pickle: { x: 776, y: 100, zone: 'studio' },
+      atlas:  { x: 884, y: 100, zone: 'studio' },
+      quill:  { x: 940, y: 172, zone: 'studio' },
+      score:  { x: 742, y: 186, zone: 'studio' }
     },
     lounge: {
       pickle: { x: 800, y: 600, zone: 'lounge' },
@@ -113,7 +113,6 @@
     block(190, 52, 22, 22);         // 화분
     block(404, 106, 184, 68);       // 회의 테이블
     block(748, 124, 168, 46);       // 스튜디오 책상
-    block(900, 46, 30, 44);         // 카메라
     block(165, 330, 170, 70);       // 오픈 데스크 1
     block(415, 330, 170, 70);       // 오픈 데스크 2
     block(665, 330, 170, 70);       // 오픈 데스크 3
@@ -510,16 +509,10 @@
       g.fillStyle = '#cfc6b4';
       for (var j = 0; j < 4; j++) g.fillRect(710, 150 + j * 4, 32, 1.6);
       /* ON AIR 사인 */
-      fillRR(g, 790, 40, 66, 22, 6, '#f4e6d2');
-      strokeRR(g, 790, 40, 66, 22, 6, '#e2cdb0', 1.5);
-      g.fillStyle = '#c0553d'; g.font = '800 9.5px "Noto Sans KR", sans-serif'; g.textBaseline = 'middle';
-      g.fillText('● ON AIR', 800, 51);
-      /* 카메라 */
-      g.strokeStyle = '#8a929c'; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(915, 118); g.lineTo(930, 60); g.lineTo(944, 118); g.stroke();
-      fillRR(g, 912, 46, 34, 22, 4, '#4b5563');
-      fillRR(g, 918, 50, 22, 14, 2, '#6b7783');
-      g.fillStyle = '#c0553d'; g.beginPath(); g.arc(939, 52, 2.4, 0, TAU); g.fill();
+      fillRR(g, 704, 96, 62, 20, 6, '#f4e6d2');
+      strokeRR(g, 704, 96, 62, 20, 6, '#e2cdb0', 1.5);
+      g.fillStyle = '#c0553d'; g.font = '800 9px "Noto Sans KR", sans-serif'; g.textBaseline = 'middle';
+      g.fillText('● ON AIR', 713, 106);
       /* 흡음재 */
       g.fillStyle = 'rgba(163,183,208,.30)';
       for (var a = 0; a < 3; a++) for (var b = 0; b < 8; b++) {
@@ -1195,7 +1188,8 @@
         el.classList.remove('on');
       }
       if (!m.char) return;
-      el.style.left = (m.char.pos.x / W * 100).toFixed(3) + '%';
+      var bx = Math.max(78, Math.min(W - 78, m.char.pos.x));
+      el.style.left = (bx / W * 100).toFixed(3) + '%';
       el.style.top = ((m.char.pos.y - 63) / H * 100).toFixed(3) + '%';
     });
   }
