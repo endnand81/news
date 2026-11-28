@@ -981,7 +981,7 @@
   }
 
   function individual(c) {
-    if (!c) return;
+    if (!c || !c.m) return;
     var m = c.m;
     if (c.target === 'cafe') {
       goTo(c, 'work', { speak: true });
@@ -1156,7 +1156,7 @@
     chars.forEach(function (c) {
       if (Math.abs(x - c.pos.x) < 24 && y > c.pos.y - 70 && y < c.pos.y + 8) hit = c;
     });
-    if (hit) individual(hit.m);
+    if (hit) individual(hit);
   });
 
   canvas.addEventListener('mousemove', function (e) {
