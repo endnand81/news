@@ -97,7 +97,8 @@ a{color:inherit}
 .zoom-btn[aria-pressed="true"]{background:#2b2924;color:#fff;border-color:#2b2924}
 
 .stage-shell{border-radius:16px;overflow:hidden;background:#f6f0e4;border:1px solid #e7dcc8;box-shadow:inset 0 1px 0 #fff}
-.stage-shell{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.stage-shell{overflow:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.stage-shell.zoom{overflow-x:auto}
 .stage{position:relative;width:100%}
 .stage-shell.zoom .stage{width:168%}
 #office{display:block;width:100%;height:auto;touch-action:manipulation;cursor:default}
