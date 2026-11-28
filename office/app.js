@@ -1189,8 +1189,11 @@
       }
       if (!m.char) return;
       var bx = Math.max(78, Math.min(W - 78, m.char.pos.x));
+      var need = 30 / (scale || 1) + 6;
+      var flip = (m.char.pos.y - 63) < need;
+      el.classList.toggle('flip', flip);
       el.style.left = (bx / W * 100).toFixed(3) + '%';
-      el.style.top = ((m.char.pos.y - 63) / H * 100).toFixed(3) + '%';
+      el.style.top = ((flip ? m.char.pos.y - 46 : m.char.pos.y - 63) / H * 100).toFixed(3) + '%';
     });
   }
 
