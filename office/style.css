@@ -279,6 +279,10 @@ a{color:inherit}
   .brand{grid-column:1;min-width:0}
   .live{grid-column:2;margin:0}
   .motion-btn{grid-column:3;padding:6px 9px;font-size:10.5px;min-height:32px}
+  .eyebrow{font-size:9px;letter-spacing:.12em;white-space:nowrap}
+  .titles h1{font-size:18px}
+  .h1sub{font-size:9.5px;line-height:1.35}
+  .live{font-size:10.5px;padding:5px 9px}
   .crew{grid-column:1 / -1;grid-row:2;width:100%}
   .top{padding:14px 14px 8px;gap:10px}
   .titles h1{font-size:19px}
