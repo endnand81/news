@@ -36,6 +36,14 @@
 - `prefers-reduced-motion`을 존중합니다
 - 개인정보·계정 정보·내부 문서는 포함하지 않습니다. 책꽂이는 공개 URL만 링크합니다
 
+## 2차 개선 (4인 회의 반영, 2026-11-29)
+- 아틀라스(ChatGPT) · 펜촉(Gemini) · 스코어(Claude) 실제 채팅 리뷰를 받아 반영했습니다.
+- 헤더 정체성 한 줄, LIVE → SIM(시뮬레이션 명시), '발행된 아카이브'로 재정렬, 방 이름표 대비 강화.
+- 접근성: 피드 aria-live off + 스크린리더 안내, **움직임 멈춤** 토글, `prefers-reduced-motion` 자동 정지.
+- 완성도: OG 이미지(og-image.png 1200×630)·`og:url`·`canonical`·`twitter:card`, 초기화 실패 폴백, 탭 숨김 시 루프 정지, DPR 2 상한.
+- 모바일: 헤더 2행 그리드, 말풍선 실측 클램프.
+- 회의록·채팅 URL: `work/orchestra-office/meeting-notes.md` (로컬 보관)
+
 ## 로컬에서 열기
 
 ```bash
