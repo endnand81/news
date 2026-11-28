@@ -1199,7 +1199,9 @@
         el.classList.remove('on');
       }
       if (!m.char) return;
-      var bx = Math.max(78, Math.min(W - 78, m.char.pos.x));
+      var bwpx = el.offsetWidth || 160;
+      var half = (bwpx / 2 + 6) / (scale || 1);
+      var bx = Math.max(half, Math.min(W - half, m.char.pos.x));
       var anchorPx = (m.char.pos.y - 63) * (scale || 1);
       var headPx = el.offsetHeight || 40;
       var flip = anchorPx < headPx + 3;
